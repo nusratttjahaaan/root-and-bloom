@@ -10,108 +10,163 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body>
-  <div class="app">
+<div class="app">
 
-    <aside class="sidebar">
-      <a href="dashboard.html" class="logo">Root &amp; <span>Bloom</span></a>
-      <nav class="side-nav">
-        <a href="dashboard.html"><i class="bi bi-house"></i> Home</a>
-        <a href="calendar.html"><i class="bi bi-calendar3"></i> Calendar</a>
-        <a href="products.html"><i class="bi bi-bag"></i> Products</a>
-        <a href="progress.html"><i class="bi bi-graph-up-arrow"></i> Progress</a>
-        <a href="profile.html" class="active"><i class="bi bi-person-circle"></i> Profile</a>
-        <a href="tips.html"><i class="bi bi-book"></i> Tips</a>
-        <a href="dermatologists.html"><i class="bi bi-heart-pulse"></i> Dermatologists</a>
-      </nav>
-      <div class="side-user">
-        <img src="images/avatar.jpg" alt="User">
-        <div><b>Nusrat Maysha</b><small>Curly &middot; Dry scalp</small></div>
+  <aside class="sidebar">
+    <a href="dashboard.html" class="logo">Root &amp; <span>Bloom</span></a>
+
+    <nav class="side-nav">
+      <a href="dashboard.html"><i class="bi bi-house"></i> Home</a>
+      <a href="calendar.html"><i class="bi bi-calendar3"></i> Calendar</a>
+      <a href="products.html"><i class="bi bi-bag"></i> Products</a>
+      <a href="progress.html"><i class="bi bi-graph-up-arrow"></i> Progress</a>
+      <a href="profile.html" class="active"><i class="bi bi-person-circle"></i> Profile</a>
+      <a href="tips.html"><i class="bi bi-book"></i> Tips</a>
+      <a href="dermatologists.html"><i class="bi bi-heart-pulse"></i> Dermatologists</a>
+    </nav>
+
+    <div class="side-user">
+      <img src="images/avatar.jpg" alt="User">
+      <div>
+        <b id="sidebarName">User</b>
+        <small>Your hair journey</small>
       </div>
-    </aside>
+    </div>
 
-    <main class="main">
-      <div class="page-head">
-        <h1>Profile</h1>
-        <button class="btn-outline-brand" id="editBtn">Edit profile</button>
-      </div>
+    <button id="logoutBtn" class="btn-outline-brand mt-3">
+      <i class="bi bi-box-arrow-right"></i> Log out
+    </button>
+  </aside>
 
-      <div class="profile-layout">
+  <main class="main">
 
-        <div class="profile-side">
-          <img src="images/avatar.jpg" alt="Nusrat Maysha">
-          <h3 id="sideName">Nusrat Maysha</h3>
-          <div class="mail" id="sideEmail">nusrat.maysha@example.com</div>
-          <div class="tag-row">
-            <span class="tag-sm" id="sideHair">Curly</span>
-            <span class="tag-sm grey" id="sideScalp">Dry scalp</span>
-          </div>
-          <a href="quiz.html" class="btn-line">Retake assessment</a>
+    <div class="page-head">
+      <h1>My Profile</h1>
+    </div>
+
+    <div class="profile-main">
+
+      <div class="card-soft profile-card mb-4">
+        <div>
+          <small>Your account</small>
+          <h2 id="sideName">Your Profile</h2>
+          <p id="sideEmail">Manage your personal and hair-care information.</p>
         </div>
 
-        <div class="profile-main">
-
-          <div class="section">
-            <h3>Personal details</h3>
-            <div class="fld-row">
-              <div class="fld"><label>Full name</label><input type="text" id="pName" value="Nusrat Maysha"></div>
-              <div class="fld"><label>Email</label><input type="email" id="pEmail" value="nusrat.maysha@example.com"></div>
-            </div>
+        <div class="chips">
+          <div class="chip">
+            <b id="sideHair">—</b>
+            <span>Hair pattern</span>
           </div>
 
-          <div class="section">
-            <h3>Hair profile</h3>
-            <div class="fld-row">
-              <div class="fld">
-                <label>Hair pattern</label>
-                <select id="pPattern">
-                  <option>Straight</option><option>Wavy</option><option selected>Curly</option><option>Coily</option>
-                </select>
-              </div>
-              <div class="fld">
-                <label>Scalp type</label>
-                <select id="pScalp">
-                  <option>Normal</option><option selected>Dry</option><option>Oily</option>
-                  <option>Combination</option><option>Sensitive</option>
-                </select>
-              </div>
-            </div>
-            <div class="fld-row">
-              <div class="fld">
-                <label>Main concern</label>
-                <select id="pConcern">
-                  <option>Hair Fall</option><option>Dandruff</option><option selected>Dryness</option>
-                  <option>Frizz</option><option>Hair Damage</option><option>Slow Hair Growth</option>
-                </select>
-              </div>
-              <div class="fld">
-                <label>Wash frequency</label>
-                <select id="pWash">
-                  <option>Daily</option><option>2–3 times a week</option>
-                  <option selected>Once a week</option><option>Less than once a week</option>
-                </select>
-              </div>
-            </div>
+          <div class="chip">
+            <b id="sideScalp">—</b>
+            <span>Scalp type</span>
           </div>
-
-          <div class="section">
-            <h3>Sensitivities</h3>
-            <div id="sensBox"></div>
-          </div>
-
-          <div class="reset-row">
-            <div>
-              <b>Reset demo</b>
-              <small>Restore the original sample activities and preferences.</small>
-            </div>
-            <button class="btn-reset" id="resetBtn"><i class="bi bi-arrow-counterclockwise"></i> Reset</button>
-          </div>
-
         </div>
       </div>
-    </main>
-  </div>
 
-  <script src="js/profile.js"></script>
+      <div class="card-white p-4 mb-4">
+        <h3 class="mb-4">Personal Information</h3>
+
+        <div class="mb-3">
+          <label class="form-label" for="pName">Full Name</label>
+          <input type="text" id="pName" class="form-control" disabled>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="pEmail">Email Address</label>
+          <input type="email" id="pEmail" class="form-control" disabled>
+        </div>
+      </div>
+
+      <div class="card-white p-4 mb-4">
+        <h3 class="mb-4">Hair Profile</h3>
+
+        <div class="mb-3">
+          <label class="form-label" for="pPattern">Hair Pattern</label>
+          <select id="pPattern" class="form-select" disabled>
+            <option value="" disabled selected hidden>Choose hair pattern</option>
+            <option value="Straight">Straight</option>
+            <option value="Wavy">Wavy</option>
+            <option value="Curly">Curly</option>
+            <option value="Coily">Coily</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="pScalp">Scalp Type</label>
+          <select id="pScalp" class="form-select" disabled>
+            <option value="" disabled selected hidden>Choose scalp type</option>
+            <option value="Oily">Oily</option>
+            <option value="Dry">Dry</option>
+            <option value="Normal">Normal</option>
+            <option value="Combination">Combination</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="pConcern">Main Hair Concern</label>
+          <select id="pConcern" class="form-select" disabled>
+            <option value="" disabled selected hidden>Choose main hair concern</option>
+            <option value="Hair Fall">Hair Fall</option>
+            <option value="Dandruff">Dandruff</option>
+            <option value="Dryness">Dryness</option>
+            <option value="Frizz">Frizz</option>
+            <option value="Split Ends">Split Ends</option>
+            <option value="Hair Damage">Hair Damage</option>
+            <option value="Slow Hair Growth">Slow Hair Growth</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="pWash">Washing Frequency</label>
+          <select id="pWash" class="form-select" disabled>
+            <option value="" disabled selected hidden>Choose washing frequency</option>
+            <option value="Every day">Every day</option>
+            <option value="Every other day">Every other day</option>
+            <option value="2-3 times a week">2-3 times a week</option>
+            <option value="Once a week">Once a week</option>
+            <option value="Every two weeks">Every two weeks</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="card-white p-4 mb-4">
+        <h3 class="mb-3">Hair Sensitivities</h3>
+
+        <div id="sensBox" class="mb-3"></div>
+
+        <div id="addSensitivityRow" style="display:none; gap:10px; align-items:center;">
+          <select id="sensitivitySelect" class="form-select">
+            <option value="">Choose a sensitivity</option>
+          </select>
+
+          <button type="button" id="addSensitivityBtn" class="btn-outline-brand">
+            Add
+          </button>
+        </div>
+      </div>
+
+      <div class="d-flex flex-wrap gap-2 mb-3">
+        <button type="button" id="editBtn" class="btn-outline-brand">
+          Edit profile
+        </button>
+
+        <button type="button" id="resetBtn" class="btn-outline-brand">
+          Discard changes
+        </button>
+      </div>
+
+      <p id="profileMessage"></p>
+
+    </div>
+  </main>
+</div>
+
+<script src="js/profile.js" defer></script>
 </body>
 </html>

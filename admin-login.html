@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,24 +13,82 @@
 <body>
   <div class="admin-auth">
     <div class="admin-box auth-form">
+
       <a href="login.html" class="admin-back">Back to user login</a>
 
       <a href="index.html" class="logo">Root &amp; <span>Bloom</span></a>
       <h1>Admin sign in</h1>
       <p class="sub">Access the Root &amp; Bloom administration panel.</p>
 
-      <form>
+      <form id="adminLoginForm">
         <div class="mb-3">
           <label>Admin email</label>
-          <input type="email" class="form-control" placeholder="admin@example.com">
+          <input type="email" id="adminEmail" class="form-control"
+                 placeholder="admin@example.com" required>
         </div>
-        <div class="mb-4">
+
+        <div class="mb-3">
           <label>Password</label>
-          <input type="password" class="form-control" placeholder="Enter your password">
+          <input type="password" id="adminPassword" class="form-control"
+                 placeholder="Enter your password" required>
         </div>
-        <button type="button" class="btn-brand" onclick="window.location.href='admin.html'">Sign in to admin</button>
+
+        <p id="loginMessage" style="color:#b54747; font-size:14px;"></p>
+
+        <button type="submit" class="btn-brand" id="loginButton">
+          Sign in to admin
+        </button>
       </form>
+
     </div>
   </div>
+
+  <script>
+    document.getElementById("adminLoginForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      const message = document.getElementById("loginMessage");
+      const button = document.getElementById("loginButton");
+
+      message.textContent = "";
+      button.disabled = true;
+      button.textContent = "Signing in...";
+
+      try {
+        const response = await fetch("/api/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ email, password })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || "Invalid email or password.");
+        }
+
+        if (!data.user || data.user.role !== "admin") {
+          throw new Error("This account does not have admin access.");
+        }
+
+        localStorage.setItem("token", data.token);
+        sessionStorage.setItem("token", data.token);
+
+        localStorage.setItem("loggedInUser", JSON.stringify(data.user));
+        sessionStorage.setItem("loggedInUser", JSON.stringify(data.user));
+
+        window.location.href = "admin.html";
+
+      } catch (error) {
+        message.textContent = error.message;
+        button.disabled = false;
+        button.textContent = "Sign in to admin";
+      }
+    });
+  </script>
 </body>
 </html>

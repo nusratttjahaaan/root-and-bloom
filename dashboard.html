@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,9 +11,9 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body>
   <div class="app">
-
 
     <aside class="sidebar">
       <a href="dashboard.html" class="logo">Root &amp; <span>Bloom</span></a>
@@ -30,34 +31,51 @@
       <div class="side-user">
         <img src="images/avatar.jpg" alt="User">
         <div>
-          <b>Nusrat Maysha</b>
-          <small>Curly &middot; Dry scalp</small>
+          <b id="sidebarName">User</b>
+          <small>Welcome to Root &amp; Bloom</small>
         </div>
       </div>
+
+      <button id="logoutBtn" class="btn-outline-brand mt-3">
+        <i class="bi bi-box-arrow-right"></i> Log out
+      </button>
     </aside>
 
     <main class="main">
 
       <div class="page-head">
-        <h1>Good morning, Nusrat</h1>
-        <a href="calendar.html" class="btn-outline-brand"><i class="bi bi-plus-lg"></i> Add activity</a>
+        <h1>Good day, <span id="userName">User</span>!</h1>
+        <a href="calendar.html" class="btn-outline-brand">
+          <i class="bi bi-plus-lg"></i> Add activity
+        </a>
       </div>
 
       <div class="card-soft profile-card mb-4">
         <div>
           <small>Your hair profile</small>
-          <h2>Curly hair &middot; Dry scalp</h2>
-          <p>Focused on moisture, definition, and gentle scalp care.</p>
-          <a href="profile.html">View profile &rsaquo;</a>
+          <h2 id="dashHairTitle">Discover your hair needs</h2>
+          <p id="dashHairMessage">Complete your hair assessment to get personalized care recommendations.</p>
+          <a href="quiz.html" id="dashQuizLink">Take hair assessment &rsaquo;</a>
         </div>
+
         <div class="chips">
-          <div class="chip"><b>3A</b><span>Pattern</span></div>
-          <div class="chip"><b>Medium</b><span>Texture</span></div>
-          <div class="chip"><b>Dry</b><span>Scalp</span></div>
+          <div class="chip">
+            <b id="dashPattern">—</b>
+            <span>Pattern</span>
+          </div>
+          <div class="chip">
+            <b id="dashTexture">—</b>
+            <span>Texture</span>
+          </div>
+          <div class="chip">
+            <b id="dashScalp">—</b>
+            <span>Scalp</span>
+          </div>
         </div>
       </div>
 
       <div class="dash-grid">
+
         <div>
           <div class="section-head" style="margin-top:0">
             <h3>Today</h3>
@@ -66,13 +84,24 @@
 
           <div class="task">
             <div class="task-icon"><i class="bi bi-droplet"></i></div>
-            <div class="task-info"><b>Gentle wash</b><small>7:30 PM</small></div>
-            <button class="btn-complete"><i class="bi bi-check2"></i> Complete</button>
+            <div class="task-info">
+              <b>Gentle wash</b>
+              <small>7:30 PM</small>
+            </div>
+            <button class="btn-complete" type="button">
+              <i class="bi bi-check2"></i> Complete
+            </button>
           </div>
+
           <div class="task">
             <div class="task-icon green"><i class="bi bi-flower1"></i></div>
-            <div class="task-info"><b>Scalp oil</b><small>8:00 PM</small></div>
-            <button class="btn-complete"><i class="bi bi-check2"></i> Complete</button>
+            <div class="task-info">
+              <b>Scalp oil</b>
+              <small>8:00 PM</small>
+            </div>
+            <button class="btn-complete" type="button">
+              <i class="bi bi-check2"></i> Complete
+            </button>
           </div>
 
           <div class="section-head">
@@ -89,6 +118,7 @@
                 <small>Moss &amp; Root</small>
               </div>
             </div>
+
             <div class="product-card">
               <img src="images/product-2.jpg" alt="Cloud Curl Cream">
               <div class="body">
@@ -97,6 +127,7 @@
                 <small>Nurture</small>
               </div>
             </div>
+
             <div class="product-card">
               <img src="images/product-3.jpg" alt="Deep Dew Mask">
               <div class="body">
@@ -107,35 +138,44 @@
             </div>
           </div>
         </div>
+
         <div>
           <div class="card-white side-card">
             <div class="d-flex justify-content-between mb-2">
               <b style="font-size:0.85rem">Weekly progress</b>
               <i class="bi bi-graph-up-arrow"></i>
             </div>
-            <span class="big-number">82%</span> <small>4 of 5 complete</small>
-            <div class="progress-bar-custom"><div></div></div>
+
+            <span class="big-number">0%</span>
+            <small>Start your routine</small>
+
+            <div class="progress-bar-custom">
+              <div style="width:0%"></div>
+            </div>
+
             <div class="streak">
-              <b><i class="bi bi-stars"></i> 6 day streak</b>
-              Your best is 9 days
+              <b><i class="bi bi-stars"></i> Start your streak</b>
+              Build a consistent hair-care routine.
             </div>
           </div>
 
           <div class="card-soft tip-card side-card">
-            <small>For your curls</small>
-            <h4>Apply conditioner in sections.</h4>
-            <p>It helps distribute moisture evenly without overworking your curls.</p>
-            <a href="tips.html">Read tip &rsaquo;</a>
+            <small>For your hair</small>
+            <h4>Give your hair the care it needs.</h4>
+            <p>Understand your hair type and build a routine that works for you.</p>
+            <a href="tips.html">Read tips &rsaquo;</a>
           </div>
 
           <div class="card-soft alert-card side-card">
-            <b><i class="bi bi-exclamation-triangle"></i> Sensitivity alert</b>
-            2 saved products contain coconut oil.
+            <b><i class="bi bi-heart"></i> Your hair journey</b>
+            <p>Complete your assessment to discover personalized recommendations.</p>
           </div>
         </div>
 
       </div>
     </main>
   </div>
+
+  <script src="js/dashboard.js" defer></script>
 </body>
 </html>

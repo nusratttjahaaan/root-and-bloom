@@ -10,70 +10,69 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body>
+
   <div style="padding: 22px 40px;">
     <a href="login.html" class="logo">Root &amp; <span>Bloom</span></a>
   </div>
 
   <div class="result-wrap">
-    <h1 id="rTitle">Meet your curls.</h1>
-    <p class="sub">Your routine works best with gentle moisture and a little scalp support.</p>
+
+    <h1 id="rTitle">Your hair profile</h1>
+
+    <p class="sub" id="resultSubtitle">
+      Your personalized hair profile is based on your assessment.
+    </p>
+
+    <p id="resultMessage" role="status"></p>
 
     <div class="result-grid">
+
       <div class="result-card">
         <small>Hair pattern</small>
-        <b id="rType">Curly</b>
+        <b id="rType">Loading...</b>
         <p>Your natural hair pattern</p>
       </div>
+
       <div class="result-card">
         <small>Texture</small>
-        <b id="rTexture">Medium</b>
+        <b id="rTexture">Loading...</b>
         <p>Your strand thickness</p>
       </div>
+
       <div class="result-card">
         <small>Scalp</small>
-        <b id="rScalp">Dry</b>
-        <p>Benefits from gentle care</p>
+        <b id="rScalp">Loading...</b>
+        <p>Your scalp type</p>
       </div>
+
       <div class="result-card">
         <small>Main goal</small>
-        <b id="rGoal">More moisture</b>
-        <p>What we will focus on</p>
+        <b id="rGoal">Loading...</b>
+        <p>What you want to focus on</p>
       </div>
+
     </div>
 
-    <div class="sens-box" id="sensBox">
-      <b><i class="bi bi-exclamation-triangle"></i> Sensitivity saved</b>
+    <div class="sens-box" id="sensBox" style="display: none;">
+      <b><i class="bi bi-exclamation-triangle"></i> Ingredients to avoid</b>
       <p id="sensText"></p>
     </div>
 
     <div class="result-actions">
-      <a href="quiz.html" class="btn-light"><i class="bi bi-arrow-counterclockwise"></i> Retake assessment</a>
-      <a href="dashboard.html" class="btn-outline-brand">View dashboard &rarr;</a>
+      <a href="quiz.html" class="btn-light">
+        <i class="bi bi-arrow-counterclockwise"></i> Retake assessment
+      </a>
+
+      <a href="dashboard.html" class="btn-outline-brand">
+        View dashboard &rarr;
+      </a>
     </div>
+
   </div>
 
-  <script>
-  
-    const saved = localStorage.getItem("hairAnswers");
-    if (saved) {
-      const a = JSON.parse(saved);
-      if (a.hairType) {
-        document.getElementById("rType").textContent = a.hairType;
-        document.getElementById("rTitle").textContent = "Meet your " + a.hairType.toLowerCase() + " hair.";
-      }
-      if (a.texture) document.getElementById("rTexture").textContent = a.texture;
-      if (a.scalp)   document.getElementById("rScalp").textContent = a.scalp;
-      if (a.goal)    document.getElementById("rGoal").textContent = a.goal;
-      
-      let avoid = (a.avoid || []).filter(function (x) { return x !== "No Preference" && x !== "Other"; });
-      if ((a.avoid || []).includes("Other") && a.otherText) avoid.push(a.otherText);
-      if (avoid.length > 0) {
-        document.getElementById("sensBox").style.display = "block";
-        document.getElementById("sensText").textContent =
-          "We’ll flag products containing " + avoid.join(", ").toLowerCase() + ".";
-      }
-    }
-  </script>
+  <script src="js/result.js" defer></script>
+
 </body>
 </html>

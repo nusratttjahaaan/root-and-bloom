@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -15,6 +16,7 @@
 
     <aside class="sidebar">
       <a href="dashboard.html" class="logo">Root &amp; <span>Bloom</span></a>
+
       <nav class="side-nav">
         <a href="dashboard.html"><i class="bi bi-house"></i> Home</a>
         <a href="calendar.html"><i class="bi bi-calendar3"></i> Calendar</a>
@@ -24,29 +26,39 @@
         <a href="tips.html"><i class="bi bi-book"></i> Tips</a>
         <a href="dermatologists.html"><i class="bi bi-heart-pulse"></i> Dermatologists</a>
       </nav>
+
       <div class="side-user">
         <img src="images/avatar.jpg" alt="User">
-        <div><b>Nusrat Maysha</b><small>Curly &middot; Dry scalp</small></div>
+        <div>
+          <b id="userName">Loading...</b>
+          <small id="userHair">Your hair journey</small>
+        </div>
       </div>
     </aside>
 
     <main class="main">
-      <div class="page-head"><h1>Progress</h1></div>
+      <div class="page-head">
+        <h1>Progress</h1>
+      </div>
+
+      <p id="loadingMessage">Loading your progress...</p>
 
       <div class="stat-row">
         <div class="stat-card">
           <small>Weekly completion</small>
-          <div class="num">82%</div>
-          <span class="pill">+8% this week</span>
+          <div class="num" id="weeklyCompletion">0%</div>
+          <span class="pill" id="weeklyMessage">This week</span>
         </div>
+
         <div class="stat-card">
           <small>Current streak</small>
-          <div class="num">6 days</div>
-          <p>Best: 9 days</p>
+          <div class="num" id="currentStreak">0 days</div>
+          <p id="bestStreak">Best: 0 days</p>
         </div>
+
         <div class="stat-card">
           <small>Activities done</small>
-          <div class="num">18</div>
+          <div class="num" id="activitiesDone">0</div>
           <p>This month</p>
         </div>
       </div>
@@ -55,20 +67,38 @@
         <div class="card-white">
           <div class="chart-head">
             <h3 id="chartTitle">This week</h3>
+
             <div class="seg">
               <button class="active" data-mode="week">Week</button>
               <button data-mode="month">Month</button>
             </div>
           </div>
+
           <div class="bars" id="bars"></div>
         </div>
 
         <div class="card-white balance">
           <h3>Routine balance</h3>
-          <div class="balance-row"><span>Washing</span><small>4 of 4</small></div>
-          <div class="balance-row"><span>Conditioning</span><small>3 of 4</small></div>
-          <div class="balance-row"><span>Scalp care</span><small>2 of 3</small></div>
-          <div class="balance-row"><span>Hair masks</span><small>1 of 2</small></div>
+
+          <div class="balance-row">
+            <span>Washing</span>
+            <small id="washingCount">0 of 4</small>
+          </div>
+
+          <div class="balance-row">
+            <span>Conditioning</span>
+            <small id="conditioningCount">0 of 4</small>
+          </div>
+
+          <div class="balance-row">
+            <span>Scalp care</span>
+            <small id="scalpCount">0 of 3</small>
+          </div>
+
+          <div class="balance-row">
+            <span>Hair masks</span>
+            <small id="maskCount">0 of 2</small>
+          </div>
         </div>
       </div>
 
@@ -76,8 +106,8 @@
         <div class="icon"><i class="bi bi-stars"></i></div>
         <div>
           <small>Your insight</small>
-          <b>Washing is your strongest habit.</b>
-          <p>Add one hair mask this week to keep your routine balanced.</p>
+          <b id="insightTitle">Your hair journey starts here!</b>
+          <p id="insightText">Complete your hair care activities to see your progress.</p>
         </div>
       </div>
     </main>

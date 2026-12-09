@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,60 +27,75 @@
       </nav>
       <div class="side-user">
         <img src="images/avatar.jpg" alt="User">
-        <div><b>Nusrat Maysha</b><small>Curly &middot; Dry scalp</small></div>
+        <div>
+          <b id="calendarUserName">My account</b>
+          <small id="calendarUserInfo">Hair care routine</small>
+        </div>
       </div>
     </aside>
 
     <main class="main">
       <div class="page-head">
         <h1>Calendar</h1>
-        <button class="btn-outline-brand" id="openModalTop"><i class="bi bi-plus-lg"></i> Add activity</button>
+        <button class="btn-outline-brand" id="openModalTop">
+          <i class="bi bi-plus-lg"></i> Add activity
+        </button>
       </div>
 
       <div class="cal-layout">
-
         <div class="cal-card">
           <div class="cal-head">
             <div>
-              <h3 id="calTitle">May 2026</h3>
-              <small id="calCount">4 activities this month</small>
+              <h3 id="calTitle">Loading calendar...</h3>
+              <small id="calCount">Loading activities</small>
             </div>
             <div class="cal-arrows">
-              <button id="prevBtn"><i class="bi bi-arrow-left"></i></button>
-              <button id="nextBtn"><i class="bi bi-arrow-right"></i></button>
+              <button id="prevBtn" type="button">
+                <i class="bi bi-arrow-left"></i>
+              </button>
+              <button id="nextBtn" type="button">
+                <i class="bi bi-arrow-right"></i>
+              </button>
             </div>
           </div>
+
           <div class="cal-grid" id="calGrid"></div>
-          <div class="cal-legend"><span>Completed</span><span class="up">Upcoming</span></div>
+          <div class="cal-legend">
+            <span>Completed</span>
+            <span class="up">Upcoming</span>
+          </div>
         </div>
 
         <div>
           <div class="day-head">
             <div>
               <small>Selected day</small>
-              <h3 id="dayDate">May 14</h3>
+              <h3 id="dayDate">Select a day</h3>
             </div>
-            <span class="day-pill" id="dayName">Thursday</span>
+            <span class="day-pill" id="dayName"></span>
           </div>
-          <div id="dayList"></div>
-          <button class="add-day" id="openModalDay"><i class="bi bi-plus-lg"></i> Add to this day</button>
-        </div>
 
+          <div id="dayList"></div>
+
+          <button class="add-day" id="openModalDay" type="button">
+            <i class="bi bi-plus-lg"></i> Add to this day
+          </button>
+        </div>
       </div>
     </main>
   </div>
 
-  <!-- Add activity popup -->
   <div class="modal-back" id="modal">
     <div class="modal-box">
       <div class="modal-top">
         <h3>Add activity</h3>
         <button type="button" id="closeX">&times;</button>
       </div>
+
       <form id="addForm">
         <div class="fld">
-          <label>Activity</label>
-          <select id="fActivity">
+          <label for="fActivity">Activity</label>
+          <select id="fActivity" required>
             <option>Hair mask</option>
             <option>Hair wash</option>
             <option>Conditioning</option>
@@ -87,17 +103,28 @@
             <option>Scalp massage</option>
           </select>
         </div>
+
         <div class="fld-row">
-          <div class="fld"><label>Date</label><input type="date" id="fDate" required></div>
-          <div class="fld"><label>Time</label><input type="time" id="fTime"></div>
+          <div class="fld">
+            <label for="fDate">Date</label>
+            <input type="date" id="fDate" required>
+          </div>
+          <div class="fld">
+            <label for="fTime">Time</label>
+            <input type="time" id="fTime">
+          </div>
         </div>
+
         <div class="fld">
-          <label>Notes</label>
+          <label for="fNotes">Notes</label>
           <input type="text" id="fNotes" placeholder="Optional note">
         </div>
+
         <div class="modal-actions">
           <button type="button" class="cancel" id="cancelBtn">Cancel</button>
-          <button type="submit" class="btn-outline-brand">Add activity</button>
+          <button type="submit" class="btn-outline-brand" id="saveActivityBtn">
+            Add activity
+          </button>
         </div>
       </form>
     </div>

@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,6 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:wght@600&family=Pinyon+Script&display=swap" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body>
   <div class="auth-wrap">
 
@@ -17,19 +19,44 @@
 
       <div class="auth-form">
         <a href="login.html" class="logo">Root &amp; <span>Bloom</span></a>
+
         <h1>Welcome back</h1>
         <p class="sub">Continue your care routine.</p>
 
-        <form>
+        <form id="loginForm">
+
           <div class="mb-3">
-            <label>Email</label>
-            <input type="email" class="form-control" placeholder="you@example.com">
+            <label for="email">Email</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              class="form-control"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
           </div>
+
           <div class="mb-4">
-            <label>Password</label>
-            <input type="password" class="form-control" placeholder="At least 8 characters">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              class="form-control"
+              placeholder="Your password"
+              autocomplete="current-password"
+              required
+            >
           </div>
-         <button type="button" class="btn-brand" onclick="window.location.href='dashboard.html'">Log in</button>
+
+          <p id="loginMessage" class="small" role="status" aria-live="polite"></p>
+
+          <button type="submit" class="btn-brand">
+            Log in
+          </button>
+
         </form>
 
         <div class="auth-links">
@@ -44,5 +71,7 @@
     </div>
 
   </div>
+
+  <script src="js/login.js" defer></script>
 </body>
 </html>
